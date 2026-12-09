@@ -1,5 +1,4 @@
 
-
 import streamlit as st
 
 # Заглавие на приложението
@@ -9,27 +8,27 @@ st.header("🎮 Моите любими игри")
 
 # Масиви с информация за игрите
 games = [
-    "Fortnite",
-    "Counter-Strike 2",
-    "GTA 6",
-    "World of Warcraft",
-    "GTA 5"
+    "Minecraft",
+    "FIFA",
+    "Minecraft Dungeons",
+    "The Sims 4",
+    "GTA V"
 ]
 
 genres = [
-    "Екшън",
-    "Стрелба",
     "Приключенска",
-    "Ролева",
+    "Спортна",
+    "Екшън",
+    "Симулация",
     "Екшън"
 ]
 
 # Снимки на игрите
 images = [
-    "https://cdn2.unrealengine.com/fortnite-og-social-1920x1080-1920x1080-3e4c4a4b9e5e.jpg",
-    "https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg",
-    "https://images.unsplash.com/photo-1601972599720-36938d4ecd31?w=500",
-    "https://cdn.cloudflare.steamstatic.com/steam/apps/597180/header.jpg",
+    "https://store-images.s-microsoft.com/image/apps.17382.13510798885735219.9735d495-578c-4a4c-b892-3eb3a780b3a0.d3792486-cf98-40c0-a2c1-d6443f0e2b70?q=90&w=177&h=265",
+    "https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg",
+    "https://cdn.cloudflare.steamstatic.com/steam/apps/1672970/header.jpg",
+    "https://cdn.cloudflare.steamstatic.com/steam/apps/1222670/header.jpg",
     "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
 ]
 
@@ -68,8 +67,7 @@ st.header("🎯 Избери любим жанр")
 
 selected_genre = st.selectbox(
     "Изберете жанр:",
-    ["Приключенска", "Спортна", "Екшън",
-     "Симулация", "Стрелба", "Ролева"]
+    ["Приключенска", "Спортна", "Екшън", "Симулация"]
 )
 
 if selected_genre == "Приключенска":
@@ -85,18 +83,10 @@ elif selected_genre == "Симулация":
     st.write("Обичате игри, в които създавате свой свят!")
 
 else:
-    st.write("Обичате интересни игри!")
-
-# Показване на игрите от избрания жанр
-st.subheader("Игри от избрания жанр")
-
-for i in range(len(games)):
-    if genres[i] == selected_genre:
-        st.write(games[i])
+    st.write("Няма избран жанр.")
 
 # Брой на игрите
 st.header("📊 Брой на игрите")
 
 st.write("В колекцията има", len(games), "игри.")
-
 

@@ -1,4 +1,5 @@
 
+
 import streamlit as st
 
 # Заглавие на приложението
@@ -8,27 +9,27 @@ st.header("🎮 Моите любими игри")
 
 # Масиви с информация за игрите
 games = [
-    "Minecraft",
-    "FIFA",
-    "Minecraft Dungeons",
-    "The Sims 4",
-    "GTA V"
+    "Fortnite",
+    "Counter-Strike 2",
+    "GTA 6",
+    "World of Warcraft",
+    "GTA 5"
 ]
 
 genres = [
-    "Приключенска",
-    "Спортна",
     "Екшън",
-    "Симулация",
+    "Стрелба",
+    "Приключенска",
+    "Ролева",
     "Екшън"
 ]
 
 # Снимки на игрите
 images = [
-    "https://images.unsplash.com/photo-1607513746994-51f730a44832",
-    "https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg",
-    "https://cdn.cloudflare.steamstatic.com/steam/apps/1672970/header.jpg",
-    "https://cdn.cloudflare.steamstatic.com/steam/apps/1222670/header.jpg",
+    "https://cdn2.unrealengine.com/fortnite-og-social-1920x1080-1920x1080-3e4c4a4b9e5e.jpg",
+    "https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg",
+    "https://images.unsplash.com/photo-1601972599720-36938d4ecd31?w=500",
+    "https://cdn.cloudflare.steamstatic.com/steam/apps/597180/header.jpg",
     "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
 ]
 
@@ -52,7 +53,7 @@ for i in range(len(games)):
             st.divider()
 
 # Проверка на игра
-st.header("Провери игра")
+st.header("🔎 Провери игра")
 
 game_name = st.text_input("Въведете име на игра:")
 
@@ -63,11 +64,12 @@ if st.button("Провери"):
         st.error("Тази игра не е намерена!")
 
 # Избор на жанр
-st.header("Избери любим жанр")
+st.header("🎯 Избери любим жанр")
 
 selected_genre = st.selectbox(
     "Изберете жанр:",
-    ["Приключенска", "Спортна", "Екшън", "Симулация"]
+    ["Приключенска", "Спортна", "Екшън",
+     "Симулация", "Стрелба", "Ролева"]
 )
 
 if selected_genre == "Приключенска":
@@ -83,9 +85,18 @@ elif selected_genre == "Симулация":
     st.write("Обичате игри, в които създавате свой свят!")
 
 else:
-    st.write("Няма избран жанр.")
+    st.write("Обичате интересни игри!")
+
+# Показване на игрите от избрания жанр
+st.subheader("Игри от избрания жанр")
+
+for i in range(len(games)):
+    if genres[i] == selected_genre:
+        st.write(games[i])
 
 # Брой на игрите
 st.header("📊 Брой на игрите")
 
 st.write("В колекцията има", len(games), "игри.")
+
+

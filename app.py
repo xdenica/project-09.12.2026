@@ -1,37 +1,40 @@
 
 import streamlit as st
 
+# Заглавие на приложението
 st.title("🎮 Моята колекция от игри")
+
+st.header("🎮 Моите любими игри")
 
 # Масиви с информация за игрите
 games = [
-    "Fortnite",
-    "Counter-Strike (CS)",
-    "World of Warcraft (WoW)",
-    "Rocket League",
-    "Valorant"
+    "Minecraft",
+    "FIFA",
+    "Minecraft Dungeons",
+    "The Sims 4",
+    "GTA V"
 ]
 
 genres = [
-    "Battle Royale / Екшън",
-    "Тактически шутър (FPS)",
-    "MMORPG / Фентъзи",
-    "Спортна / Аркадна",
-    "Тактически шутър (FPS)"
+    "Приключенска",
+    "Спортна",
+    "Екшън",
+    "Симулация",
+    "Екшън"
 ]
 
-# Работещи онлайн линкове към снимки
+# Снимки на игрите
 images = [
-    "https://images.unsplash.com/photo-1589241062272-c0a000072dfa?w=500",
-    "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500",
-    "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500",
-    "https://images.unsplash.com/photo-1511882150382-421056c89033?w=500",
-    "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=500"
+    "https://images.unsplash.com/photo-1607513746994-51f730a44832",
+    "https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/header.jpg",
+    "https://cdn.cloudflare.steamstatic.com/steam/apps/1672970/header.jpg",
+    "https://cdn.cloudflare.steamstatic.com/steam/apps/1222670/header.jpg",
+    "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
 ]
 
-st.header("🔥 Моите любими игри")
+# Извеждане на игрите в две колони
+st.header("Моите игри")
 
-# Разделяме страницата на две колони
 col1, col2 = st.columns(2)
 
 for i in range(len(games)):
@@ -47,3 +50,42 @@ for i in range(len(games)):
             st.write("Жанр:", genres[i])
             st.image(images[i], width=250)
             st.divider()
+
+# Проверка на игра
+st.header("Провери игра")
+
+game_name = st.text_input("Въведете име на игра:")
+
+if st.button("Провери"):
+    if game_name.strip().lower() in [g.lower() for g in games]:
+        st.success("Играта е в колекцията!")
+    else:
+        st.error("Тази игра не е намерена!")
+
+# Избор на жанр
+st.header("Избери любим жанр")
+
+selected_genre = st.selectbox(
+    "Изберете жанр:",
+    ["Приключенска", "Спортна", "Екшън", "Симулация"]
+)
+
+if selected_genre == "Приключенска":
+    st.write("Обичате приключения!")
+
+elif selected_genre == "Спортна":
+    st.write("Обичате спортни игри!")
+
+elif selected_genre == "Екшън":
+    st.write("Обичате динамични игри!")
+
+elif selected_genre == "Симулация":
+    st.write("Обичате игри, в които създавате свой свят!")
+
+else:
+    st.write("Няма избран жанр.")
+
+# Брой на игрите
+st.header("📊 Брой на игрите")
+
+st.write("В колекцията има", len(games), "игри.")
